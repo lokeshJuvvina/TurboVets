@@ -35,9 +35,9 @@ npm run start:dashboard
 
 | Role | Email | Password | Access |
 |------|-------|----------|---------|
-| Owner | alice@amazon.com | password123 | Full access to Amazon org |
-| Admin | nikhil@amazon.com | password123 | Admin access to Development & Support |
-| Viewer | sreya@amazon.com | password123 | Read-only access to Support |
+| Owner | owner@acme.com | password123 | Full access to Amazon org |
+| Admin | lokeshjuvvina@gmail.com | password123 | Admin access to Development & Support |
+| Viewer | nikhil | password123 | Read-only access to Support |
 
 ---
 

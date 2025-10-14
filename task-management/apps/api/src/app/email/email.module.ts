@@ -8,12 +8,17 @@ import { EmailService } from './email.service';
     MailerModule.forRootAsync({
       imports: [ConfigModule],
       useFactory: async (configService: ConfigService) => {
-        const smtpHost = configService.get('SMTP_HOST', 'smtp.gmail.com');
-        const smtpPort = configService.get('SMTP_PORT', '587');
-        const smtpUser = configService.get('SMTP_USER', '');
-        const smtpPass = configService.get('SMTP_PASS', '');
-        const smtpFrom = configService.get('SMTP_FROM', '"Task Management" <noreply@taskmanagement.com>');
+        // const smtpHost = configService.get('SMTP_HOST', 'smtp.gmail.com');
+// const smtpPort = configService.get('SMTP_PORT', '587');
+// const smtpUser = configService.get('SMTP_USER', 'urlokesh27@gmail.com');
+// const smtpPass = configService.get('SMTP_PASS', 'dvnbnitjlfwcemcm');
+// const smtpFrom = configService.get('SMTP_FROM', '"Task Management" <noreply@taskmanagement.com>');
 
+const smtpHost = 'smtp.gmail.com'
+const smtpPort = '587'
+const smtpUser = 'urlokesh27@gmail.com'
+const smtpPass = 'dvnbnitjlfwcemcm'
+const smtpFrom = '"Task Management" <noreply@taskmanagement.com>'
         return {
           transport: {
             host: smtpHost,
