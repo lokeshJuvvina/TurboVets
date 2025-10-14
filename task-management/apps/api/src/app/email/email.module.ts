@@ -1,0 +1,38 @@
+import { Module } from '@nestjs/common';
+import { MailerModule } from '@nestjs-modules/mailer';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { EmailService } from './email.service';
+
+@Module({
+  imports: [
+    MailerModule.forRootAsync({
+      imports: [ConfigModule],
+      useFactory: async (configService: ConfigService) => {
+        const smtpHost = configService.get('SMTP_HOST', 'smtp.gmail.com');
+        const smtpPort = configService.get('SMTP_PORT', '587');
+        const smtpUser = configService.get('SMTP_USER', '');
+        const smtpPass = configService.get('SMTP_PASS', '');
+        const smtpFrom = configService.get('SMTP_FROM', '"Task Management" <noreply@taskmanagement.com>');
+
+        return {
+          transport: {
+            host: smtpHost,
+            port: parseInt(smtpPort),
+            secure: false, // true for 465, false for other ports
+            auth: {
+              user: smtpUser,
+              pass: smtpPass,
+            },
+          },
+          defaults: {
+            from: smtpFrom,
+          },
+        };
+      },
+      inject: [ConfigService],
+    }),
+  ],
+  providers: [EmailService],
+  exports: [EmailService],
+})
+export class EmailModule {}

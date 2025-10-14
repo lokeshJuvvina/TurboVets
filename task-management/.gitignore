@@ -1,0 +1,9 @@
+node_modules
+dist
+.angular
+.env
+*.log
+.nx/cache
+.DS_Store
+coverage
+

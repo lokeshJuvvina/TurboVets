@@ -1,0 +1,160 @@
+<div [style]="'min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #3b82f6, #8b5cf6); padding: 1rem; position: relative;'">
+  <!-- Theme Toggle Button -->
+  <button
+    (click)="themeService.toggleTheme()"
+    style="position: absolute; top: 1rem; right: 1rem; padding: 0.5rem; background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 0.5rem; cursor: pointer; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(10px);"
+    [title]="themeService.isDark() ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
+    onmouseover="this.style.background='rgba(255, 255, 255, 0.3)'"
+    onmouseout="this.style.background='rgba(255, 255, 255, 0.2)'"
+  >
+    @if (themeService.isDark()) {
+      <svg style="width: 1.5rem; height: 1.5rem; color: #fbbf24;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+      </svg>
+    } @else {
+      <svg style="width: 1.5rem; height: 1.5rem; color: white;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+      </svg>
+    }
+  </button>
+  
+  <div [style]="'max-width: 56rem; width: 100%; background: ' + (themeService.isDark() ? 'rgba(31, 41, 55, 0.4)' : 'rgba(255, 255, 255, 0.15)') + '; backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); border: 1px solid ' + (themeService.isDark() ? 'rgba(75, 85, 99, 0.3)' : 'rgba(255, 255, 255, 0.2)') + '; border-radius: 2rem; box-shadow: ' + (themeService.isDark() ? '0 25px 50px -12px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05)' : '0 25px 50px -12px rgba(31, 38, 135, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.1)') + '; overflow: hidden; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);'">
+    <div class="login-container">
+      <!-- Left Side - Logo Section -->
+      <div [style]="'flex: 1; background: linear-gradient(135deg, ' + (themeService.isDark() ? 'rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1)' : 'rgba(59, 130, 246, 0.05), rgba(139, 92, 246, 0.05)') + '); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3rem 2rem; position: relative;'">
+        <!-- Logo Container -->
+        <div [style]="'width: 8rem; height: 8rem; background: linear-gradient(135deg, #3b82f6, #8b5cf6); border-radius: 2rem; display: flex; align-items: center; justify-content: center; box-shadow: ' + (themeService.isDark() ? '0 20px 40px rgba(59, 130, 246, 0.3)' : '0 20px 40px rgba(59, 130, 246, 0.2)') + '; margin-bottom: 2rem;'">
+          <svg style="width: 4rem; height: 4rem; color: white;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+          </svg>
+        </div>
+        
+        <!-- Brand Text -->
+        <h1 [style]="'font-size: 2rem; font-weight: 700; color: ' + (themeService.isDark() ? '#f9fafb' : '#1f2937') + '; margin: 0 0 0.5rem 0; text-align: center;'">Task Management</h1>
+        <p [style]="'color: ' + (themeService.isDark() ? '#d1d5db' : '#4b5563') + '; font-size: 1rem; text-align: center; margin: 0;'">Streamline your workflow</p>
+        
+        <!-- Decorative Elements -->
+        <div style="position: absolute; top: 1rem; right: 1rem; width: 4rem; height: 4rem; background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1)); border-radius: 50%; opacity: 0.6;"></div>
+        <div style="position: absolute; bottom: 1rem; left: 1rem; width: 3rem; height: 3rem; background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.1)); border-radius: 50%; opacity: 0.4;"></div>
+      </div>
+      
+      <!-- Right Side - Login Form -->
+      <div style="flex: 1; padding: 3rem 2.5rem; display: flex; flex-direction: column; justify-content: center;">
+        <div style="margin-bottom: 2rem;">
+          <h2 [style]="'font-size: 1.5rem; font-weight: 600; color: ' + (themeService.isDark() ? '#f9fafb' : '#1f2937') + '; margin: 0 0 0.5rem 0;'">Welcome Back</h2>
+          <p [style]="'color: ' + (themeService.isDark() ? '#d1d5db' : '#4b5563') + '; margin: 0;'">Sign in to your account</p>
+        </div>
+
+    <form (ngSubmit)="onSubmit()" style="display: flex; flex-direction: column; gap: 1.5rem;">
+      @if (error()) {
+        <div style="background: #fef2f2; border: 1px solid #f87171; color: #b91c1c; padding: 0.75rem 1rem; border-radius: 0.375rem;">
+          {{ error() }}
+        </div>
+      }
+
+      <div>
+        <label for="email" [style]="'display: block; font-size: 0.875rem; font-weight: 500; color: ' + (themeService.isDark() ? '#d1d5db' : '#374151') + '; margin-bottom: 0.5rem;'">
+          Email Address
+        </label>
+        <input
+          type="email"
+          id="email"
+          [(ngModel)]="email"
+          name="email"
+          required
+          [style]="'width: 100%; padding: 0.875rem 1.25rem; border: 1px solid ' + (themeService.isDark() ? 'rgba(75, 85, 99, 0.3)' : 'rgba(209, 213, 219, 0.3)') + '; border-radius: 1rem; outline: none; box-sizing: border-box; background: ' + (themeService.isDark() ? 'rgba(55, 65, 81, 0.4)' : 'rgba(255, 255, 255, 0.8)') + '; color: ' + (themeService.isDark() ? '#f9fafb' : '#111827') + '; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); font-size: 0.875rem;'"
+          placeholder="you@example.com"
+        />
+      </div>
+
+      <div>
+        <label for="password" [style]="'display: block; font-size: 0.875rem; font-weight: 500; color: ' + (themeService.isDark() ? '#d1d5db' : '#374151') + '; margin-bottom: 0.5rem;'">
+          Password
+        </label>
+        <input
+          type="password"
+          id="password"
+          [(ngModel)]="password"
+          name="password"
+          required
+          [style]="'width: 100%; padding: 0.875rem 1.25rem; border: 1px solid ' + (themeService.isDark() ? 'rgba(75, 85, 99, 0.3)' : 'rgba(209, 213, 219, 0.3)') + '; border-radius: 1rem; outline: none; box-sizing: border-box; background: ' + (themeService.isDark() ? 'rgba(55, 65, 81, 0.4)' : 'rgba(255, 255, 255, 0.8)') + '; color: ' + (themeService.isDark() ? '#f9fafb' : '#111827') + '; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); font-size: 0.875rem;'"
+          placeholder="••••••••"
+        />
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="loading()"
+        style="width: 100%; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: white; padding: 0.875rem 1.25rem; border-radius: 1rem; border: none; cursor: pointer; font-weight: 600; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3); font-size: 0.875rem;"
+        onmouseover="this.style.transform='translateY(-1px)'; this.style.boxShadow='0 6px 20px rgba(37, 99, 235, 0.4)'"
+        onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 16px rgba(37, 99, 235, 0.3)'"
+        onmousedown="this.style.transform='translateY(0)'"
+      >
+        @if (loading()) {
+          <span>Signing in...</span>
+        } @else {
+          <span>Sign In</span>
+        }
+      </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Access Restricted Dialog -->
+@if (showRestrictedDialog()) {
+  <div [style]="'position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(8px); background-color: rgba(0, 0, 0, 0.5);'" (click)="closeRestrictedDialog()">
+    <div class="glass-card" [style]="'max-width: 400px; width: 90%; padding: 2rem; position: relative; animation: slideIn 0.3s ease-out;'" (click)="$event.stopPropagation()">
+      <!-- Warning Icon -->
+      <div [style]="'display: flex; justify-content: center; margin-bottom: 1.5rem;'">
+        <div [style]="'width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #f59e0b, #d97706); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);'">
+          <svg [style]="'width: 32px; height: 32px; color: white;'" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Title -->
+      <h3 [style]="'font-size: 1.5rem; font-weight: 600; text-align: center; margin-bottom: 1rem; color: ' + (themeService.isDark() ? '#f3f4f6' : '#1f2937')">
+        Access Restricted
+      </h3>
+
+      <!-- Message -->
+      <p [style]="'text-align: center; color: ' + (themeService.isDark() ? '#d1d5db' : '#4b5563') + '; line-height: 1.6; margin-bottom: 2rem;'">
+        {{ restrictedMessage() }}
+      </p>
+
+      <!-- OK Button -->
+      <button (click)="closeRestrictedDialog()" [style]="'width: 100%; padding: 0.75rem 1.5rem; background: linear-gradient(135deg, #3b82f6, #2563eb); color: white; border: none; border-radius: 0.5rem; font-size: 1rem; font-weight: 500; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);'">
+        OK
+      </button>
+    </div>
+  </div>
+}
+
+<style>
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.login-container {
+  display: flex;
+  min-height: 32rem;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .login-container {
+    flex-direction: row;
+  }
+}
+</style>
+

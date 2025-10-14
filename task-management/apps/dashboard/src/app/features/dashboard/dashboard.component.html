@@ -1,0 +1,310 @@
+<div [style]="'min-height: 100vh; background-color: ' + (themeService.isDark() ? '#111827' : '#f3f4f6') + ';'">
+  <!-- Header -->
+  <header [style]="'position: sticky; top: 0; z-index: 50; background: ' + (themeService.isDark() ? 'linear-gradient(135deg, rgba(17, 24, 39, 0.98) 0%, rgba(31, 41, 55, 0.98) 100%)' : 'linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(249, 250, 251, 0.98) 100%)') + '; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: ' + (themeService.isDark() ? '0 4px 20px rgba(0, 0, 0, 0.3), 0 0 1px rgba(255, 255, 255, 0.1)' : '0 4px 20px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.05)') + '; border-bottom: 1px solid ' + (themeService.isDark() ? 'rgba(75, 85, 99, 0.3)' : 'rgba(229, 231, 235, 0.5)') + ';'">
+    <div style="max-width: 80rem; margin: 0 auto; padding: 1.25rem 2rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <!-- Left Section: Branding & User Info -->
+        <div style="display: flex; align-items: center; gap: 1.5rem;">
+          <!-- Logo/Icon -->
+          <div [style]="'width: 3rem; height: 3rem; background: linear-gradient(135deg, #3b82f6, #8b5cf6); border-radius: 1rem; display: flex; align-items: center; justify-content: center; box-shadow: ' + (themeService.isDark() ? '0 4px 16px rgba(59, 130, 246, 0.3)' : '0 4px 16px rgba(59, 130, 246, 0.2)') + ';'">
+            <svg style="width: 1.75rem; height: 1.75rem; color: white;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+            </svg>
+          </div>
+          
+          <!-- Title & User -->
+          <div>
+            <h1 [style]="'font-size: 1.5rem; font-weight: 700; color: ' + (themeService.isDark() ? '#f9fafb' : '#111827') + '; margin: 0; letter-spacing: -0.025em;'">Task Management</h1>
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-top: 0.25rem;">
+              <p [style]="'font-size: 0.875rem; color: ' + (themeService.isDark() ? '#9ca3af' : '#6b7280') + '; margin: 0;'">Welcome, <span [style]="'font-weight: 600; color: ' + (themeService.isDark() ? '#d1d5db' : '#374151') + ';'">{{ authService.currentUser()?.name }}</span></p>
+              <span [style]="'font-size: 0.75rem; padding: 0.25rem 0.75rem; border-radius: 0.5rem; font-weight: 600; background: ' + (themeService.isDark() ? 'rgba(59, 130, 246, 0.2)' : 'rgba(59, 130, 246, 0.1)') + '; color: ' + (themeService.isDark() ? '#93c5fd' : '#2563eb') + '; border: 1px solid ' + (themeService.isDark() ? 'rgba(59, 130, 246, 0.3)' : 'rgba(59, 130, 246, 0.2)') + ';'">
+                {{ authService.currentUser()?.role }}
+              </span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Right Section: Actions -->
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <!-- Theme Toggle Button -->
+          <button
+            (click)="themeService.toggleTheme()"
+            [style]="'padding: 0.625rem; background: ' + (themeService.isDark() ? 'rgba(55, 65, 81, 0.6)' : 'rgba(243, 244, 246, 0.8)') + '; border: 1px solid ' + (themeService.isDark() ? 'rgba(75, 85, 99, 0.4)' : 'rgba(209, 213, 219, 0.5)') + '; border-radius: 0.75rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);'"
+            [title]="themeService.isDark() ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
+            onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(0, 0, 0, 0.1)'"
+            onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 8px rgba(0, 0, 0, 0.05)'"
+          >
+            @if (themeService.isDark()) {
+              <svg style="width: 1.25rem; height: 1.25rem; color: #fbbf24;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
+            } @else {
+              <svg style="width: 1.25rem; height: 1.25rem; color: #6366f1;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+              </svg>
+            }
+          </button>
+          
+          @if (canManageOrganizations()) {
+            <a
+              routerLink="/organizations"
+              style="padding: 0.625rem 1.25rem; background: linear-gradient(135deg, #059669, #047857); color: white; border: none; border-radius: 0.75rem; cursor: pointer; font-weight: 600; text-decoration: none; font-size: 0.875rem; display: flex; align-items: center; gap: 0.5rem; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25); transition: all 0.2s;"
+              onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 16px rgba(5, 150, 105, 0.35)'"
+              onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(5, 150, 105, 0.25)'"
+            >
+              <svg style="width: 1.125rem; height: 1.125rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+              </svg>
+              Organizations
+            </a>
+          }
+          
+          <button
+            (click)="logout()"
+            style="padding: 0.625rem 1.25rem; background: linear-gradient(135deg, #dc2626, #b91c1c); color: white; border: none; border-radius: 0.75rem; cursor: pointer; font-weight: 600; font-size: 0.875rem; display: flex; align-items: center; gap: 0.5rem; box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25); transition: all 0.2s;"
+            onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 16px rgba(220, 38, 38, 0.35)'"
+            onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(220, 38, 38, 0.25)'"
+          >
+            <svg style="width: 1.125rem; height: 1.125rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Organization Selector for Admins with Multiple Orgs -->
+  @if (showOrgSelector()) {
+    <div [style]="'max-width: 80rem; margin: 0 auto; padding: 1.5rem 1.5rem 0 1.5rem;'">
+      <div class="glass-card" [style]="'background: ' + (themeService.isDark() ? 'rgba(31, 41, 55, 0.6)' : 'rgba(255, 255, 255, 0.8)') + '; border: 1px solid ' + (themeService.isDark() ? 'rgba(75, 85, 99, 0.3)' : 'rgba(255, 255, 255, 0.2)') + '; padding: 1rem; display: flex; align-items: center; gap: 1rem;'">
+        <label [style]="'font-weight: 600; color: ' + (themeService.isDark() ? '#f9fafb' : '#111827') + '; white-space: nowrap;'">
+          Select Dashboard
+        </label>
+        <select
+          [value]="selectedDashboardOrgId()"
+          (change)="onDashboardOrgChange($any($event.target).value)"
+          [style]="'flex: 1; padding: 0.5rem 1rem; border: 1px solid ' + (themeService.isDark() ? 'rgba(75, 85, 99, 0.5)' : '#d1d5db') + '; border-radius: 0.5rem; background: ' + (themeService.isDark() ? 'rgba(55, 65, 81, 0.8)' : 'white') + '; color: ' + (themeService.isDark() ? '#f9fafb' : '#111827') + '; font-size: 0.875rem; cursor: pointer; outline: none;'"
+        >
+          @for (org of userOrganizations(); track org.organizationId) {
+            <option [value]="org.organizationId">{{ getOrgDisplayName(org) }}</option>
+          }
+        </select>
+        <span [style]="'font-size: 0.75rem; color: ' + (themeService.isDark() ? '#9ca3af' : '#6b7280') + ';'">
+          {{ userOrganizations().length }} organizations assigned
+        </span>
+      </div>
+    </div>
+  }
+
+  <!-- Stats -->
+  <div style="max-width: 80rem; margin: 0 auto; padding: 1.5rem 1.5rem;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+      <!-- Total Tasks -->
+      <div class="glass-card" [style]="'background: ' + (themeService.isDark() ? 'rgba(31, 41, 55, 0.6)' : 'rgba(255, 255, 255, 0.8)') + '; border: 1px solid ' + (themeService.isDark() ? 'rgba(75, 85, 99, 0.3)' : 'rgba(255, 255, 255, 0.2)') + ';'">
+        <p [style]="'font-size: 0.875rem; color: ' + (themeService.isDark() ? '#d1d5db' : '#4b5563') + '; margin: 0 0 0.75rem 0; font-weight: 500;'">Total Tasks</p>
+        <p [style]="'font-size: 2rem; font-weight: 700; color: ' + (themeService.isDark() ? '#3b82f6' : '#2563eb') + '; margin: 0;'">{{ getTaskStats().total }}</p>
+      </div>
+      
+      <!-- To Do -->
+      <div class="glass-card" [style]="'background: ' + (themeService.isDark() ? 'rgba(30, 58, 138, 0.6)' : 'rgba(239, 246, 255, 0.8)') + '; border: 1px solid ' + (themeService.isDark() ? 'rgba(96, 165, 250, 0.3)' : 'rgba(59, 130, 246, 0.2)') + ';'">
+        <p style="font-size: 0.875rem; color: #60a5fa; margin: 0 0 0.75rem 0; font-weight: 500;">To Do</p>
+        <p [style]="'font-size: 2rem; font-weight: 700; color: ' + (themeService.isDark() ? '#60a5fa' : '#2563eb') + '; margin: 0;'">{{ getTaskStats().todo }}</p>
+      </div>
+      
+      <!-- In Progress -->
+      <div class="glass-card" [style]="'background: ' + (themeService.isDark() ? 'rgba(146, 64, 14, 0.6)' : 'rgba(254, 252, 232, 0.8)') + '; border: 1px solid ' + (themeService.isDark() ? 'rgba(251, 191, 36, 0.3)' : 'rgba(251, 191, 36, 0.2)') + ';'">
+        <p style="font-size: 0.875rem; color: #fbbf24; margin: 0 0 0.75rem 0; font-weight: 500;">In Progress</p>
+        <p [style]="'font-size: 2rem; font-weight: 700; color: ' + (themeService.isDark() ? '#fbbf24' : '#d97706') + '; margin: 0;'">{{ getTaskStats().inProgress }}</p>
+      </div>
+      
+      <!-- Done -->
+      <div class="glass-card" [style]="'background: ' + (themeService.isDark() ? 'rgba(20, 83, 45, 0.6)' : 'rgba(240, 253, 244, 0.8)') + '; border: 1px solid ' + (themeService.isDark() ? 'rgba(74, 222, 128, 0.3)' : 'rgba(34, 197, 94, 0.2)') + ';'">
+        <p style="font-size: 0.875rem; color: #4ade80; margin: 0 0 0.75rem 0; font-weight: 500;">Done</p>
+        <p [style]="'font-size: 2rem; font-weight: 700; color: ' + (themeService.isDark() ? '#4ade80' : '#16a34a') + '; margin: 0;'">{{ getTaskStats().done }}</p>
+      </div>
+      
+      <!-- Completion -->
+      <div class="glass-card" [style]="'background: ' + (themeService.isDark() ? 'rgba(88, 28, 135, 0.6)' : 'rgba(250, 245, 255, 0.8)') + '; border: 1px solid ' + (themeService.isDark() ? 'rgba(192, 132, 252, 0.3)' : 'rgba(147, 51, 234, 0.2)') + ';'">
+        <p style="font-size: 0.875rem; color: #c084fc; margin: 0 0 0.75rem 0; font-weight: 500;">Completion</p>
+        <p [style]="'font-size: 2rem; font-weight: 700; color: ' + (themeService.isDark() ? '#c084fc' : '#9333ea') + '; margin: 0;'">{{ getTaskStats().completionRate }}%</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters and Actions -->
+  <div style="max-width: 80rem; margin: 0 auto; padding: 0 1.5rem 1rem 1.5rem;">
+    <div [style]="'background: ' + (themeService.isDark() ? '#1f2937' : 'white') + '; border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); padding: 1rem;'">
+      <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
+        <!-- Search -->
+        <div style="flex: 1; min-width: 200px;">
+          <input
+            type="text"
+            placeholder="Search tasks..."
+            [ngModel]="searchTerm()"
+            (ngModelChange)="searchTerm.set($event); onSearchChange()"
+            [style]="'width: 100%; padding: 0.5rem 1rem; border: 1px solid ' + (themeService.isDark() ? '#4b5563' : '#d1d5db') + '; border-radius: 0.5rem; outline: none; box-sizing: border-box; background: ' + (themeService.isDark() ? '#374151' : 'white') + '; color: ' + (themeService.isDark() ? '#f9fafb' : '#111827') + ';'"
+          />
+        </div>
+
+        <!-- Priority Filter -->
+        <select
+          [ngModel]="selectedPriority()"
+          (ngModelChange)="selectedPriority.set($event); onFilterChange()"
+          [style]="'padding: 0.5rem 1rem; border: 1px solid ' + (themeService.isDark() ? '#4b5563' : '#d1d5db') + '; border-radius: 0.5rem; outline: none; box-sizing: border-box; background: ' + (themeService.isDark() ? '#374151' : 'white') + '; color: ' + (themeService.isDark() ? '#f9fafb' : '#111827') + ';'"
+        >
+          <option value="ALL">All Priorities</option>
+          <option [value]="TaskPriority.LOW">Low</option>
+          <option [value]="TaskPriority.MEDIUM">Medium</option>
+          <option [value]="TaskPriority.HIGH">High</option>
+        </select>
+
+
+        <!-- Organization Filter (Owner Only) -->
+        @if (isOwner()) {
+          <select
+            [ngModel]="selectedOrganization()"
+            (ngModelChange)="selectedOrganization.set($event); onFilterChange()"
+            [style]="'padding: 0.5rem 1rem; border: 1px solid ' + (themeService.isDark() ? '#4b5563' : '#d1d5db') + '; border-radius: 0.5rem; outline: none; box-sizing: border-box; background: ' + (themeService.isDark() ? '#374151' : 'white') + '; color: ' + (themeService.isDark() ? '#f9fafb' : '#111827') + ';'"
+          >
+            <option value="ALL">All Organizations</option>
+            @for (org of organizations(); track org.id) {
+              <option [value]="org.id">{{ org.name }}</option>
+            }
+          </select>
+        }
+
+        <!-- Create Task Button (Hidden for Viewers) -->
+        @if (authService.currentUser()?.role !== 'VIEWER') {
+          <button
+            (click)="openCreateModal()"
+            [style]="'padding: 0.75rem 1.5rem; background: linear-gradient(135deg, #3b82f6, #2563eb); color: white; border: none; border-radius: 0.75rem; cursor: pointer; font-weight: 600; white-space: nowrap; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3); transition: all 0.3s; display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem;'"
+            onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(59, 130, 246, 0.4)'"
+            onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(59, 130, 246, 0.3)'"
+          >
+            <svg style="width: 1.25rem; height: 1.25rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            </svg>
+            <span>New Task</span>
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Kanban Board -->
+  <div style="max-width: 80rem; margin: 0 auto; padding: 0 1.5rem 2rem 1.5rem;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+      <!-- To Do Column -->
+      <div [style]="'background: ' + (themeService.isDark() ? 'rgba(31, 41, 55, 0.4)' : 'rgba(255, 255, 255, 0.6)') + '; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid ' + (themeService.isDark() ? 'rgba(75, 85, 99, 0.3)' : 'rgba(255, 255, 255, 0.2)') + '; border-radius: 1.5rem; box-shadow: ' + (themeService.isDark() ? '0 8px 32px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.2)' : '0 8px 32px rgba(31, 38, 135, 0.1), 0 4px 16px rgba(0, 0, 0, 0.05)') + '; overflow: hidden; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); position: relative;'">
+        <div style="background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white; padding: 1rem 1.25rem; border-radius: 1.5rem 1.5rem 0 0; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3); position: relative; z-index: 2;">
+          <h3 style="font-weight: 600; margin: 0; font-size: 1.125rem;">To Do ({{ todoTasks().length }})</h3>
+        </div>
+        <!-- Extended gradient overlay for content area -->
+        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to bottom, rgba(59, 130, 246, 0.1) 0%, rgba(29, 78, 216, 0.05) 30%, transparent 60%); pointer-events: none; z-index: 1;"></div>
+        <div
+          cdkDropList
+          #todoList="cdkDropList"
+          [cdkDropListData]="todoTasks()"
+          [cdkDropListConnectedTo]="[inProgressList, doneList]"
+          (cdkDropListDropped)="drop($event, TaskStatus.TODO)"
+          [style]="'min-height: 450px; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); position: relative; z-index: 3;'"
+        >
+          @for (task of todoTasks(); track task.id) {
+            <app-task-card
+              [task]="task"
+              (edit)="openEditModal(task)"
+              (delete)="deleteTask(task)"
+              cdkDrag
+              [cdkDragDisabled]="!canDragTasks()"
+            ></app-task-card>
+          }
+          @if (todoTasks().length === 0) {
+            <div [style]="'color: ' + (themeService.isDark() ? '#9ca3af' : '#6b7280') + '; text-align: center; padding: 3rem 0; margin: 0; background: ' + (themeService.isDark() ? 'rgba(75, 85, 99, 0.1)' : 'rgba(59, 130, 246, 0.05)') + '; border-radius: 1rem; border: 2px dashed ' + (themeService.isDark() ? 'rgba(75, 85, 99, 0.3)' : 'rgba(59, 130, 246, 0.2)') + ';'">
+              <p style="margin: 0; font-size: 0.875rem;">No tasks yet</p>
+              <p style="margin: 0.5rem 0 0 0; font-size: 0.75rem; opacity: 0.7;">Drag tasks here or create new ones</p>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- In Progress Column -->
+      <div [style]="'background: ' + (themeService.isDark() ? 'rgba(31, 41, 55, 0.4)' : 'rgba(255, 255, 255, 0.6)') + '; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid ' + (themeService.isDark() ? 'rgba(75, 85, 99, 0.3)' : 'rgba(255, 255, 255, 0.2)') + '; border-radius: 1.5rem; box-shadow: ' + (themeService.isDark() ? '0 8px 32px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.2)' : '0 8px 32px rgba(31, 38, 135, 0.1), 0 4px 16px rgba(0, 0, 0, 0.05)') + '; overflow: hidden; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); position: relative;'">
+        <div style="background: linear-gradient(135deg, #eab308, #d97706); color: white; padding: 1rem 1.25rem; border-radius: 1.5rem 1.5rem 0 0; box-shadow: 0 4px 12px rgba(234, 179, 8, 0.3); position: relative; z-index: 2;">
+          <h3 style="font-weight: 600; margin: 0; font-size: 1.125rem;">In Progress ({{ inProgressTasks().length }})</h3>
+        </div>
+        <!-- Extended gradient overlay for content area -->
+        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to bottom, rgba(234, 179, 8, 0.1) 0%, rgba(217, 119, 6, 0.05) 30%, transparent 60%); pointer-events: none; z-index: 1;"></div>
+        <div
+          cdkDropList
+          #inProgressList="cdkDropList"
+          [cdkDropListData]="inProgressTasks()"
+          [cdkDropListConnectedTo]="[todoList, doneList]"
+          (cdkDropListDropped)="drop($event, TaskStatus.IN_PROGRESS)"
+          [style]="'min-height: 450px; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); position: relative; z-index: 3;'"
+        >
+          @for (task of inProgressTasks(); track task.id) {
+            <app-task-card
+              [task]="task"
+              (edit)="openEditModal(task)"
+              (delete)="deleteTask(task)"
+              cdkDrag
+              [cdkDragDisabled]="!canDragTasks()"
+            ></app-task-card>
+          }
+          @if (inProgressTasks().length === 0) {
+            <div [style]="'color: ' + (themeService.isDark() ? '#9ca3af' : '#6b7280') + '; text-align: center; padding: 3rem 0; margin: 0; background: ' + (themeService.isDark() ? 'rgba(75, 85, 99, 0.1)' : 'rgba(234, 179, 8, 0.05)') + '; border-radius: 1rem; border: 2px dashed ' + (themeService.isDark() ? 'rgba(75, 85, 99, 0.3)' : 'rgba(234, 179, 8, 0.2)') + ';'">
+              <p style="margin: 0; font-size: 0.875rem;">No tasks in progress</p>
+              <p style="margin: 0.5rem 0 0 0; font-size: 0.75rem; opacity: 0.7;">Move tasks here to start working</p>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Done Column -->
+      <div [style]="'background: ' + (themeService.isDark() ? 'rgba(31, 41, 55, 0.4)' : 'rgba(255, 255, 255, 0.6)') + '; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid ' + (themeService.isDark() ? 'rgba(75, 85, 99, 0.3)' : 'rgba(255, 255, 255, 0.2)') + '; border-radius: 1.5rem; box-shadow: ' + (themeService.isDark() ? '0 8px 32px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.2)' : '0 8px 32px rgba(31, 38, 135, 0.1), 0 4px 16px rgba(0, 0, 0, 0.05)') + '; overflow: hidden; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); position: relative;'">
+        <div style="background: linear-gradient(135deg, #22c55e, #16a34a); color: white; padding: 1rem 1.25rem; border-radius: 1.5rem 1.5rem 0 0; box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3); position: relative; z-index: 2;">
+          <h3 style="font-weight: 600; margin: 0; font-size: 1.125rem;">Done ({{ doneTasks().length }})</h3>
+        </div>
+        <!-- Extended gradient overlay for content area -->
+        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to bottom, rgba(34, 197, 94, 0.1) 0%, rgba(22, 163, 74, 0.05) 30%, transparent 60%); pointer-events: none; z-index: 1;"></div>
+        <div
+          cdkDropList
+          #doneList="cdkDropList"
+          [cdkDropListData]="doneTasks()"
+          [cdkDropListConnectedTo]="[todoList, inProgressList]"
+          (cdkDropListDropped)="drop($event, TaskStatus.DONE)"
+          [style]="'min-height: 450px; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); position: relative; z-index: 3;'"
+        >
+          @for (task of doneTasks(); track task.id) {
+            <app-task-card
+              [task]="task"
+              (edit)="openEditModal(task)"
+              (delete)="deleteTask(task)"
+              cdkDrag
+              [cdkDragDisabled]="!canDragTasks()"
+            ></app-task-card>
+          }
+          @if (doneTasks().length === 0) {
+            <div [style]="'color: ' + (themeService.isDark() ? '#9ca3af' : '#6b7280') + '; text-align: center; padding: 3rem 0; margin: 0; background: ' + (themeService.isDark() ? 'rgba(75, 85, 99, 0.1)' : 'rgba(34, 197, 94, 0.05)') + '; border-radius: 1rem; border: 2px dashed ' + (themeService.isDark() ? 'rgba(75, 85, 99, 0.3)' : 'rgba(34, 197, 94, 0.2)') + ';'">
+              <p style="margin: 0; font-size: 0.875rem;">No completed tasks</p>
+              <p style="margin: 0.5rem 0 0 0; font-size: 0.75rem; opacity: 0.7;">Move completed tasks here</p>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Task Modal -->
+@if (showModal()) {
+  <app-task-modal
+    [task]="editingTask()"
+    [currentOrgId]="selectedDashboardOrgId()"
+    (close)="closeModal()"
+    (saved)="onTaskSaved()"
+  ></app-task-modal>
+}
+

@@ -1,0 +1,255 @@
+<div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.5); display: flex; align-items: center; justify-content: center; z-index: 50; backdrop-filter: blur(8px); padding: 1rem;">
+  <div class="glass-card" [style]="'background: ' + (themeService.isDark() ? 'rgba(31, 41, 55, 0.8)' : 'rgba(255, 255, 255, 0.95)') + '; border: 1px solid ' + (themeService.isDark() ? 'rgba(75, 85, 99, 0.3)' : 'rgba(255, 255, 255, 0.2)') + '; max-width: 48rem; width: 90%; max-height: 90vh; overflow-y: auto; border-radius: 1rem;'">
+    <!-- Header -->
+    <div style="padding: 1.5rem 1.5rem 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(75, 85, 99, 0.1);">
+      <h2 [style]="'font-size: 1.5rem; font-weight: 700; color: ' + (themeService.isDark() ? '#f9fafb' : '#111827') + '; margin: 0;'">
+        {{ task ? 'Edit Task' : 'Create New Task' }}
+      </h2>
+      <button (click)="onClose()" type="button" [style]="'color: ' + (themeService.isDark() ? '#9ca3af' : '#6b7280') + '; background: none; border: none; cursor: pointer; padding: 0; transition: color 0.2s;'" onmouseover="this.style.color='#ef4444'" onmouseout="this.style.color=(themeService.isDark() ? '#9ca3af' : '#6b7280')">
+        <svg style="width: 1.5rem; height: 1.5rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Form -->
+    <form (ngSubmit)="onSubmit()" style="padding: 1.5rem; display: flex; flex-direction: column; gap: 1.5rem;">
+      @if (error) {
+        <div style="background: #fef2f2; border: 1px solid #f87171; color: #b91c1c; padding: 0.75rem 1rem; border-radius: 0.5rem; font-size: 0.875rem;">
+          {{ error }}
+        </div>
+      }
+
+      <!-- 1. Basic Information Section -->
+      <div [style]="'margin-bottom: 1.5rem;'">
+        <h3 [style]="'font-size: 1rem; font-weight: 600; color: ' + (themeService.isDark() ? '#f9fafb' : '#111827') + '; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;'">
+          📝 Basic Information
+        </h3>
+        
+        <!-- Title -->
+        <div style="margin-bottom: 1rem;">
+          <label for="title" [style]="'display: block; font-size: 0.875rem; font-weight: 600; color: ' + (themeService.isDark() ? '#d1d5db' : '#374151') + '; margin-bottom: 0.5rem;'">
+            Task Title *
+          </label>
+          <input
+            type="text"
+            id="title"
+            [(ngModel)]="title"
+            name="title"
+            required
+            [style]="'width: 100%; padding: 0.875rem 1rem; border: 1px solid ' + (themeService.isDark() ? 'rgba(75, 85, 99, 0.3)' : 'rgba(209, 213, 219, 0.3)') + '; border-radius: 0.5rem; outline: none; box-sizing: border-box; background: ' + (themeService.isDark() ? 'rgba(55, 65, 81, 0.4)' : 'rgba(255, 255, 255, 0.8)') + '; color: ' + (themeService.isDark() ? '#f9fafb' : '#111827') + '; backdrop-filter: blur(10px); transition: all 0.2s; font-size: 0.875rem;'"
+            placeholder="Enter a clear, descriptive task title"
+          />
+        </div>
+
+        <!-- Description -->
+        <div>
+          <label for="description" [style]="'display: block; font-size: 0.875rem; font-weight: 600; color: ' + (themeService.isDark() ? '#d1d5db' : '#374151') + '; margin-bottom: 0.5rem;'">
+            Description *
+          </label>
+          <textarea
+            id="description"
+            [(ngModel)]="description"
+            name="description"
+            required
+            rows="4"
+            [style]="'width: 100%; padding: 0.875rem 1rem; border: 1px solid ' + (themeService.isDark() ? 'rgba(75, 85, 99, 0.3)' : 'rgba(209, 213, 219, 0.3)') + '; border-radius: 0.5rem; outline: none; box-sizing: border-box; background: ' + (themeService.isDark() ? 'rgba(55, 65, 81, 0.4)' : 'rgba(255, 255, 255, 0.8)') + '; color: ' + (themeService.isDark() ? '#f9fafb' : '#111827') + '; backdrop-filter: blur(10px); transition: all 0.2s; font-size: 0.875rem; resize: vertical;'"
+            placeholder="Provide detailed description of what needs to be done, including acceptance criteria and any relevant context"
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- 2. Organization & Assignment Section -->
+      <div [style]="'margin-bottom: 1.5rem;'">
+        <h3 [style]="'font-size: 1rem; font-weight: 600; color: ' + (themeService.isDark() ? '#f9fafb' : '#111827') + '; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;'">
+          🏢 Organization & Assignment
+        </h3>
+        
+        <!-- Organization Selection (Owner Only) -->
+        @if (isOwner && !task) {
+          <div style="margin-bottom: 1rem;">
+            <label for="organization" [style]="'display: block; font-size: 0.875rem; font-weight: 600; color: ' + (themeService.isDark() ? '#d1d5db' : '#374151') + '; margin-bottom: 0.5rem;'">
+              Target Organization *
+            </label>
+            <select
+              id="organization"
+              [(ngModel)]="selectedOrganizationId"
+              name="organization"
+              (change)="onOrganizationChange()"
+              required
+              [style]="'width: 100%; padding: 0.875rem 1rem; border: 1px solid ' + (themeService.isDark() ? 'rgba(75, 85, 99, 0.3)' : 'rgba(209, 213, 219, 0.3)') + '; border-radius: 0.5rem; outline: none; box-sizing: border-box; background: ' + (themeService.isDark() ? 'rgba(55, 65, 81, 0.4)' : 'rgba(255, 255, 255, 0.8)') + '; color: ' + (themeService.isDark() ? '#f9fafb' : '#111827') + '; backdrop-filter: blur(10px); transition: all 0.2s; font-size: 0.875rem;'"
+            >
+              <option [value]="null">Select Organization</option>
+              @for (org of organizations; track org.id) {
+                <option [value]="org.id">{{ org.name }}</option>
+              }
+            </select>
+          </div>
+        }
+
+        <!-- Assignee -->
+        <div>
+          <label for="assignee" [style]="'display: block; font-size: 0.875rem; font-weight: 600; color: ' + (themeService.isDark() ? '#d1d5db' : '#374151') + '; margin-bottom: 0.5rem;'">
+            Assignee
+          </label>
+          <select
+            id="assignee"
+            [(ngModel)]="assigneeId"
+            name="assignee"
+            [style]="'width: 100%; padding: 0.875rem 1rem; border: 1px solid ' + (themeService.isDark() ? 'rgba(75, 85, 99, 0.3)' : 'rgba(209, 213, 219, 0.3)') + '; border-radius: 0.5rem; outline: none; box-sizing: border-box; background: ' + (themeService.isDark() ? 'rgba(55, 65, 81, 0.4)' : 'rgba(255, 255, 255, 0.8)') + '; color: ' + (themeService.isDark() ? '#f9fafb' : '#111827') + '; backdrop-filter: blur(10px); transition: all 0.2s; font-size: 0.875rem;'"
+          >
+            <option [value]="null">Unassigned</option>
+            @for (user of users; track user.id) {
+              <option [value]="user.id">{{ user.name }} ({{ user.email }})</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <!-- 3. Task Properties Section -->
+      <div [style]="'margin-bottom: 1.5rem;'">
+        <h3 [style]="'font-size: 1rem; font-weight: 600; color: ' + (themeService.isDark() ? '#f9fafb' : '#111827') + '; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;'">
+          ⚙️ Task Properties
+        </h3>
+        
+        <!-- Status and Priority Row -->
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1rem;">
+          <!-- Status -->
+          <div>
+            <label for="status" [style]="'display: block; font-size: 0.875rem; font-weight: 600; color: ' + (themeService.isDark() ? '#d1d5db' : '#374151') + '; margin-bottom: 0.5rem;'">
+              Current Status
+            </label>
+            <select
+              id="status"
+              [(ngModel)]="status"
+              name="status"
+              [style]="'width: 100%; padding: 0.875rem 1rem; border: 1px solid ' + (themeService.isDark() ? 'rgba(75, 85, 99, 0.3)' : 'rgba(209, 213, 219, 0.3)') + '; border-radius: 0.5rem; outline: none; box-sizing: border-box; background: ' + (themeService.isDark() ? 'rgba(55, 65, 81, 0.4)' : 'rgba(255, 255, 255, 0.8)') + '; color: ' + (themeService.isDark() ? '#f9fafb' : '#111827') + '; backdrop-filter: blur(10px); transition: all 0.2s; font-size: 0.875rem;'"
+            >
+              <option [value]="TaskStatus.TODO">📋 To Do</option>
+              <option [value]="TaskStatus.IN_PROGRESS">🚧 In Progress</option>
+              <option [value]="TaskStatus.DONE">✅ Done</option>
+            </select>
+          </div>
+
+          <!-- Priority -->
+          <div>
+            <label for="priority" [style]="'display: block; font-size: 0.875rem; font-weight: 600; color: ' + (themeService.isDark() ? '#d1d5db' : '#374151') + '; margin-bottom: 0.5rem;'">
+              Priority Level
+            </label>
+            <select
+              id="priority"
+              [(ngModel)]="priority"
+              name="priority"
+              [style]="'width: 100%; padding: 0.875rem 1rem; border: 1px solid ' + (themeService.isDark() ? 'rgba(75, 85, 99, 0.3)' : 'rgba(209, 213, 219, 0.3)') + '; border-radius: 0.5rem; outline: none; box-sizing: border-box; background: ' + (themeService.isDark() ? 'rgba(55, 65, 81, 0.4)' : 'rgba(255, 255, 255, 0.8)') + '; color: ' + (themeService.isDark() ? '#f9fafb' : '#111827') + '; backdrop-filter: blur(10px); transition: all 0.2s; font-size: 0.875rem;'"
+            >
+              <option [value]="TaskPriority.LOW">🟢 Low (P3)</option>
+              <option [value]="TaskPriority.MEDIUM">🟡 Medium (P2)</option>
+              <option [value]="TaskPriority.HIGH">🟠 High (P1)</option>
+              <option [value]="TaskPriority.CRITICAL">🔴 Critical (P0)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Story Points and Due Date Row -->
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+          <!-- Story Points -->
+          <div>
+            <label for="storyPoints" [style]="'display: block; font-size: 0.875rem; font-weight: 600; color: ' + (themeService.isDark() ? '#d1d5db' : '#374151') + '; margin-bottom: 0.5rem;'">
+              Story Points
+            </label>
+            <select
+              id="storyPoints"
+              [(ngModel)]="storyPoints"
+              name="storyPoints"
+              [style]="'width: 100%; padding: 0.875rem 1rem; border: 1px solid ' + (themeService.isDark() ? 'rgba(75, 85, 99, 0.3)' : 'rgba(209, 213, 219, 0.3)') + '; border-radius: 0.5rem; outline: none; box-sizing: border-box; background: ' + (themeService.isDark() ? 'rgba(55, 65, 81, 0.4)' : 'rgba(255, 255, 255, 0.8)') + '; color: ' + (themeService.isDark() ? '#f9fafb' : '#111827') + '; backdrop-filter: blur(10px); transition: all 0.2s; font-size: 0.875rem;'"
+            >
+              <option [value]="null">No estimate</option>
+              @for (points of storyPointsOptions; track points) {
+                <option [value]="points">📊 {{ points }} points</option>
+              }
+            </select>
+          </div>
+
+          <!-- Due Date -->
+          <div>
+            <label for="dueDate" [style]="'display: block; font-size: 0.875rem; font-weight: 600; color: ' + (themeService.isDark() ? '#d1d5db' : '#374151') + '; margin-bottom: 0.5rem;'">
+              Due Date
+            </label>
+            <input
+              type="date"
+              id="dueDate"
+              [(ngModel)]="dueDate"
+              name="dueDate"
+              [style]="'width: 100%; padding: 0.875rem 1rem; border: 1px solid ' + (themeService.isDark() ? 'rgba(75, 85, 99, 0.3)' : 'rgba(209, 213, 219, 0.3)') + '; border-radius: 0.5rem; outline: none; box-sizing: border-box; background: ' + (themeService.isDark() ? 'rgba(55, 65, 81, 0.4)' : 'rgba(255, 255, 255, 0.8)') + '; color: ' + (themeService.isDark() ? '#f9fafb' : '#111827') + '; backdrop-filter: blur(10px); transition: all 0.2s; font-size: 0.875rem;'"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Categorization & Metadata Section -->
+      <div [style]="'margin-bottom: 1.5rem;'">
+        <h3 [style]="'font-size: 1rem; font-weight: 600; color: ' + (themeService.isDark() ? '#f9fafb' : '#111827') + '; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;'">
+          🏷️ Categorization & Metadata
+        </h3>
+        
+        <!-- Epic/Feature -->
+        <div style="margin-bottom: 1rem;">
+          <label for="epic" [style]="'display: block; font-size: 0.875rem; font-weight: 600; color: ' + (themeService.isDark() ? '#d1d5db' : '#374151') + '; margin-bottom: 0.5rem;'">
+            Epic/Feature
+          </label>
+          <input
+            type="text"
+            id="epic"
+            [(ngModel)]="epic"
+            name="epic"
+            [style]="'width: 100%; padding: 0.875rem 1rem; border: 1px solid ' + (themeService.isDark() ? 'rgba(75, 85, 99, 0.3)' : 'rgba(209, 213, 219, 0.3)') + '; border-radius: 0.5rem; outline: none; box-sizing: border-box; background: ' + (themeService.isDark() ? 'rgba(55, 65, 81, 0.4)' : 'rgba(255, 255, 255, 0.8)') + '; color: ' + (themeService.isDark() ? '#f9fafb' : '#111827') + '; backdrop-filter: blur(10px); transition: all 0.2s; font-size: 0.875rem;'"
+            placeholder="Enter epic or feature name (e.g., User Authentication, Payment Integration)"
+          />
+        </div>
+
+        <!-- Labels/Tags -->
+        <div>
+          <label for="labels" [style]="'display: block; font-size: 0.875rem; font-weight: 600; color: ' + (themeService.isDark() ? '#d1d5db' : '#374151') + '; margin-bottom: 0.5rem;'">
+            Labels/Tags
+          </label>
+          <input
+            type="text"
+            id="labels"
+            [(ngModel)]="labels"
+            name="labels"
+            [style]="'width: 100%; padding: 0.875rem 1rem; border: 1px solid ' + (themeService.isDark() ? 'rgba(75, 85, 99, 0.3)' : 'rgba(209, 213, 219, 0.3)') + '; border-radius: 0.5rem; outline: none; box-sizing: border-box; background: ' + (themeService.isDark() ? 'rgba(55, 65, 81, 0.4)' : 'rgba(255, 255, 255, 0.8)') + '; color: ' + (themeService.isDark() ? '#f9fafb' : '#111827') + '; backdrop-filter: blur(10px); transition: all 0.2s; font-size: 0.875rem;'"
+            placeholder="Enter labels separated by commas (e.g., frontend, bug, urgent, ui-ux)"
+          />
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(75, 85, 99, 0.1);">
+        <button
+          type="button"
+          (click)="onClose()"
+          style="padding: 0.75rem 1.5rem; background: linear-gradient(135deg, #6b7280, #4b5563); color: white; border: none; border-radius: 0.5rem; cursor: pointer; font-weight: 600; font-size: 0.875rem; box-shadow: 0 2px 8px rgba(107, 114, 128, 0.3); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);"
+          onmouseover="this.style.transform='translateY(-1px)'; this.style.boxShadow='0 4px 12px rgba(107, 114, 128, 0.4)'"
+          onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 8px rgba(107, 114, 128, 0.3)'"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          [disabled]="loading"
+          style="padding: 0.75rem 1.5rem; background: linear-gradient(135deg, #3b82f6, #2563eb); color: white; border: none; border-radius: 0.5rem; cursor: pointer; font-weight: 600; font-size: 0.875rem; box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);"
+          onmouseover="this.style.transform='translateY(-1px)'; this.style.boxShadow='0 4px 12px rgba(59, 130, 246, 0.4)'"
+          onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 8px rgba(59, 130, 246, 0.3)'"
+          [style.opacity]="loading ? '0.5' : '1'"
+          [style.cursor]="loading ? 'not-allowed' : 'pointer'"
+        >
+          @if (loading) {
+            <span>Saving...</span>
+          } @else {
+            <span>{{ task ? 'Update Task' : 'Create Task' }}</span>
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
